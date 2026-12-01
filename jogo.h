@@ -1,7 +1,7 @@
 #define MAX_LINHAS 100
 #define MAX_COLUNAS 100
 #include <fstream>
-
+#include <string>
 
 //definição da estrutura do jogo
 struct Mundo {
@@ -13,7 +13,11 @@ struct Mundo {
 };
 
 //funções
+//"zerar" todas as informações
 void inicializarMundoVazio(Mundo &m);
+//carregar o mapa a partir do arquivo .txt
 bool carregarMapaInicial(const char nomeArquivo[], Mundo &m);
+//realizar a impressão no terminal
 void imprimirMundo(const Mundo &m);
-
+//após as alterações, passar "matProx" para "matAtual"
+void copiarProximaParaAtual(Mundo &m);

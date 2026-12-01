@@ -68,6 +68,8 @@ bool carregarMapaInicial(const char nomeArquivo[], Mundo &m)
 
 void imprimirMundo(const Mundo &m)
 {
+    cout << "Geração: " << m.geracaoAtual << endl;
+
     for (int i = 0; i < m.linhas; i++)
     {
         for (int j = 0; j < m.colunas; j++)
@@ -76,4 +78,17 @@ void imprimirMundo(const Mundo &m)
         }
         cout << endl;
     }
+    cout << "----------------------" << endl;
+}
+
+//transfere a próx. geração calculada para a matriz atual
+void copiarProximaParaAtual(Mundo &m){
+    for(int i = 0; i < m.linhas; i++){
+        for(int j = 0; j < m.colunas; j++){
+            //percorre a matriz e matAtual na posição ixj recebe o conteúdo de matProx na posição ixj
+            m.matAtual[i][j] = m.matProxima[i][j];
+        }
+    }
+    //incrementa o contador de gerações
+    m.geracaoAtual++;
 }
