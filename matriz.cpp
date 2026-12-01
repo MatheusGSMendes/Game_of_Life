@@ -92,3 +92,37 @@ void copiarProximaParaAtual(Mundo &m){
     //incrementa o contador de gerações
     m.geracaoAtual++;
 }
+
+int contarVizinhosVivos(const Mundo &m, int l, int c){
+    //contador para o número de vizinhos vivos
+    int vizinhosVivos = 0;
+
+    //laço que irá passar pelos 8 vizinhos
+    /*  | c-1 |    c   | c+1
+    l-1 |
+      l |      (celula)
+    l+1 |
+    */
+    for(int i = -1;  i <= 1; i++){
+        for(int j = -1; j <= 1; j++){
+            //ignorar a própria célula
+            if(i == 0 && j == 0){
+                continue;
+            }
+
+            int vizinhoLinha = l + i;
+            int vizinhoColuna = c + j;
+
+            //verificar se a posição está dentro dos limites da matriz
+            if(vizinhoLinha >= 0 && vizinhoLinha < m.linhas && vizinhoColuna >= 0 && vizinhoColuna < m.colunas){
+
+                //se for uma célula viva, incrementar
+                if(m.matAtual[vizinhoLinha][vizinhoColuna] == '0'){
+                    vizinhosVivos++;
+                }
+            }
+            //senão, tratar como morta
+        }
+    }
+    return vizinhosVivos;
+}

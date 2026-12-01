@@ -21,3 +21,5 @@ bool carregarMapaInicial(const char nomeArquivo[], Mundo &m);
 void imprimirMundo(const Mundo &m);
 //após as alterações, passar "matProx" para "matAtual"
 void copiarProximaParaAtual(Mundo &m);
+//realizar contagem de vizinhos vivos
+int contarVizinhosVivos(const Mundo &m, int l, int c);

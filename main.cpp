@@ -12,11 +12,21 @@ int main(){
 
     if(carregarMapaInicial("mapa_inicial.txt", mundoJogo)){
         cout << "[SUCESSO] Mapa inicial carregado!" << endl; 
-        cout << "Dimensões detectadas: " << mundoJogo.linhas << " linhas x " 
-        << mundoJogo.colunas << " colunas." << endl; 
-
+        //cout << "Dimensões detectadas: " << mundoJogo.linhas << " linhas x " 
+        //<< mundoJogo.colunas << " colunas." << endl; 
         imprimirMundo(mundoJogo);
 
+        //teste da contagem de vizinhos vivos em diferentes posições da matriz
+        cout << "Vizinhos vivos na posição (0, 0): ";
+        cout << contarVizinhosVivos(mundoJogo, 0, 0) << endl;
+
+        cout << "Vizinhos vivos na posição (2, 2): ";
+        cout << contarVizinhosVivos(mundoJogo, 2, 2) << endl;
+
+        cout << "Vizinhos vivos na posição (1, 2): ";
+        cout << contarVizinhosVivos(mundoJogo, 1, 2) << endl;
+
+        /*//teste da manipulação de matrizes duplas + função que passa os dados de uma matriz pra outra
         for(int i = 0; i < mundoJogo.linhas; i++){
             for(int j = 0; j < mundoJogo.colunas; j++){
                 if(mundoJogo.matAtual[i][j] == '0'){
@@ -30,6 +40,7 @@ int main(){
         copiarProximaParaAtual(mundoJogo);
 
         imprimirMundo(mundoJogo);
+        */
 
     } else { 
         cout << "[FALHA] Não foi possível carregar a simulação." << endl; 
