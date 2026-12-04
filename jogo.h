@@ -2,6 +2,8 @@
 #define MAX_COLUNAS 100
 #include <fstream>
 #include <string>
+#include <chrono>
+#include <thread>
 
 //definição da estrutura do jogo
 struct Mundo {
@@ -25,3 +27,5 @@ void copiarProximaParaAtual(Mundo &m);
 int contarVizinhosVivos(const Mundo &m, int l, int c);
 //inicio dos cálculos geracionais
 void evoluirGeracao(Mundo &m);
+//persistir o programa de acordo com o número de gerações que o usuário simular
+void numeroGeracoes(Mundo &m, int nGeracoes);

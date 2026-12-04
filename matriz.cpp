@@ -2,6 +2,8 @@
 #include "jogo.h"
 #include <fstream>
 #include <string>
+#include <chrono>
+#include <thread>
 
 using namespace std;
 
@@ -180,4 +182,16 @@ void evoluirGeracao(Mundo &m)
     }
     // após realizar os cálculos de cada célula, copiar matProxima p/ matAtual e incrementar geracaoAtual
     copiarProximaParaAtual(m);
+}
+
+void numeroGeracoes(Mundo &m, int nGeracoes){
+    for(int i = 0; i < nGeracoes; i++){
+        //faz os cálculos de cada célula e manipula as matrizes
+        evoluirGeracao(m);
+        //exibe o mapa da geração após as alterações
+        imprimirMundo(m);
+
+        //pausa de 500ms entre as gerações
+        this_thread::sleep_for(chrono::milliseconds(500));
+    }
 }
