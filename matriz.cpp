@@ -42,8 +42,9 @@ bool carregarMapaInicial(const char nomeArquivo[], Mundo &m)
     // loop para ler todo o arquivo linha por linha
     while (getline(arquivo, linha) && l < MAX_LINHAS)
     {
-        //remover o '\r' do final da string
-        if(!linha.empty() && linha.back() == '\r'){
+        // remover o '\r' do final da string
+        if (!linha.empty() && linha.back() == '\r')
+        {
             linha.pop_back();
         }
 
@@ -81,48 +82,102 @@ void imprimirMundo(const Mundo &m)
     cout << "----------------------" << endl;
 }
 
-//transfere a próx. geração calculada para a matriz atual
-void copiarProximaParaAtual(Mundo &m){
-    for(int i = 0; i < m.linhas; i++){
-        for(int j = 0; j < m.colunas; j++){
-            //percorre a matriz e matAtual na posição ixj recebe o conteúdo de matProx na posição ixj
+// transfere a próx. geração calculada para a matriz atual
+void copiarProximaParaAtual(Mundo &m)
+{
+    for (int i = 0; i < m.linhas; i++)
+    {
+        for (int j = 0; j < m.colunas; j++)
+        {
+            // percorre a matriz e matAtual na posição ixj recebe o conteúdo de matProx na posição ixj
             m.matAtual[i][j] = m.matProxima[i][j];
         }
     }
-    //incrementa o contador de gerações
+    // incrementa o contador de gerações
     m.geracaoAtual++;
 }
 
-int contarVizinhosVivos(const Mundo &m, int l, int c){
-    //contador para o número de vizinhos vivos
+int contarVizinhosVivos(const Mundo &m, int l, int c)
+{
+    // contador para o número de vizinhos vivos
     int vizinhosVivos = 0;
 
-    //laço que irá passar pelos 8 vizinhos
+    // laço que irá passar pelos 8 vizinhos
     /*  | c-1 |    c   | c+1
     l-1 |
       l |      (celula)
     l+1 |
     */
-    for(int i = -1;  i <= 1; i++){
-        for(int j = -1; j <= 1; j++){
-            //ignorar a própria célula
-            if(i == 0 && j == 0){
+    for (int i = -1; i <= 1; i++)
+    {
+        for (int j = -1; j <= 1; j++)
+        {
+            // ignorar a própria célula
+            if (i == 0 && j == 0)
+            {
                 continue;
             }
 
             int vizinhoLinha = l + i;
             int vizinhoColuna = c + j;
 
-            //verificar se a posição está dentro dos limites da matriz
-            if(vizinhoLinha >= 0 && vizinhoLinha < m.linhas && vizinhoColuna >= 0 && vizinhoColuna < m.colunas){
+            // verificar se a posição está dentro dos limites da matriz
+            if (vizinhoLinha >= 0 && vizinhoLinha < m.linhas && vizinhoColuna >= 0 && vizinhoColuna < m.colunas)
+            {
 
-                //se for uma célula viva, incrementar
-                if(m.matAtual[vizinhoLinha][vizinhoColuna] == '0'){
+                // se for uma célula viva, incrementar
+                if (m.matAtual[vizinhoLinha][vizinhoColuna] == '0')
+                {
                     vizinhosVivos++;
                 }
             }
-            //senão, tratar como morta
+            // senão, tratar como morta
         }
     }
     return vizinhosVivos;
+}
+
+// aplicação das regras de evolução
+void evoluirGeracao(Mundo &m)
+{
+    for (int l = 0; l < m.linhas; l++)
+    {
+        for (int c = 0; c < m.colunas; c++)
+        {
+
+            // variável que vai armazenar o número de vizinhos vivos de uma célula
+            int vizinhos = contarVizinhosVivos(m, l, c);
+
+            // REGRAS PARA CÉLULAS VIVAS ('0')
+            if (m.matAtual[l][c] == '0')
+            {
+                // Uma célula viva com menos de dois OU mais de três vizinhos vivos morre
+                if (vizinhos < 2 || vizinhos > 3)
+                {
+                    m.matProxima[l][c] = '.';
+                }
+                // Uma célula viva com dois ou três vizinhos vivos permanece viva
+                else
+                {
+                    m.matProxima[l][c] = '0';
+                }
+                // REGRAS PARA CELULAS MORTAS('.')
+            }
+            else
+            {
+                // Uma célula morta com exatamente três vizinhos vivos torna-se viva
+                if (vizinhos == 3)
+                {
+                    m.matProxima[l][c] = '0';
+                }
+                else
+                {
+                    // continua morta
+                    m.matProxima[l][c] = '.';
+                }
+            }
+        }
+    }
+    // após realizar os cálculos de cada célula, copiar matProxima p/ matAtual e incrementar geracaoAtual
+    copiarProximaParaAtual(m);
 }

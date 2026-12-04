@@ -23,3 +23,5 @@ void imprimirMundo(const Mundo &m);
 void copiarProximaParaAtual(Mundo &m);
 //realizar contagem de vizinhos vivos
 int contarVizinhosVivos(const Mundo &m, int l, int c);
+//inicio dos cálculos geracionais
+void evoluirGeracao(Mundo &m);

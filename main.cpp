@@ -7,6 +7,8 @@ int main(){
     //variável do tipo struct Mundo
     Mundo mundoJogo;
 
+    int nGeracoes;
+
     //inicializar os campos vazios
     inicializarMundoVazio(mundoJogo);
 
@@ -16,7 +18,16 @@ int main(){
         //<< mundoJogo.colunas << " colunas." << endl; 
         imprimirMundo(mundoJogo);
 
-        //teste da contagem de vizinhos vivos em diferentes posições da matriz
+        //teste de execução das gerações após aplicação das regras
+        cin.get();
+        evoluirGeracao(mundoJogo);
+        imprimirMundo(mundoJogo);
+
+        cin.get();
+        evoluirGeracao(mundoJogo);
+        imprimirMundo(mundoJogo);
+
+        /*//teste da contagem de vizinhos vivos em diferentes posições da matriz
         cout << "Vizinhos vivos na posição (0, 0): ";
         cout << contarVizinhosVivos(mundoJogo, 0, 0) << endl;
 
@@ -25,6 +36,7 @@ int main(){
 
         cout << "Vizinhos vivos na posição (1, 2): ";
         cout << contarVizinhosVivos(mundoJogo, 1, 2) << endl;
+        */
 
         /*//teste da manipulação de matrizes duplas + função que passa os dados de uma matriz pra outra
         for(int i = 0; i < mundoJogo.linhas; i++){
