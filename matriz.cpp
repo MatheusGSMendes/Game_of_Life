@@ -23,7 +23,7 @@ void inicializarMundoVazio(Mundo &m)
     }
 }
 
-// Carrega a configuração inicial a partir de "mapa_inicial.txt"
+// Carrega a configuração inicial a partir do mapa selecionado
 bool carregarMapaInicial(const char nomeArquivo[], Mundo &m)
 {
     // abrir arquivo

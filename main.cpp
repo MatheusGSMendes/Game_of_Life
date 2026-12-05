@@ -26,11 +26,13 @@ int main()
         cout << "3. Mapa 3: Glider (10x17)" << endl;
         cout << "Opção: ";
 
+        cin >> opMapa;
+
         // caso o usuário informe um caractere inválido
-        if (!(cin >> opMapa))
+        if (cin.fail())
         {
-            cin.clear();  // reseta o estado de erro
-            cin.ignore(); // limpa o buffer
+            cin.clear();             // reseta o estado de erro
+            cin.ignore(10000, '\n'); // descarta a linha inteira até o ENTER
         }
 
         if (opMapa < 1 || opMapa > 3)
