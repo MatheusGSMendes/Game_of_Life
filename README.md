@@ -21,6 +21,7 @@ Trabalho prático da disciplina de Algoritmos focado na implementação do autô
 * **Matrizes Duplas**: atualização simultânea das células utilizando `matAtual` para leitura e `matProxima` para cálculo da próxima geração.
 * **Tratamento de Fronteiras**: verificação de limites da matriz, tratando posições externas como células mortas.
 * **Interface Interativa**: seleção de mapas usando uma matriz de `char` clássica e temporização com `<chrono>` e `<thread>`.
+* **Validação de Entradas**: tanto a escolha do mapa quanto o número de gerações usam um laço `do-while` com a flag `valido`, que só é verdadeira se a leitura do `cin` funcionou, se não sobrou texto após o número (`cin.peek() == '\n'`) e se o valor está na faixa permitida.
 
 ---
 
@@ -51,8 +52,11 @@ Trabalho prático da disciplina de Algoritmos focado na implementação do autô
 * **Arquivo inexistente**: digitar o caminho de um arquivo que não existe. A função `carregarMapaInicial` deve retornar `false` e exibir a mensagem de erro tratada.
 <img width="673" height="271" alt="image" src="https://github.com/user-attachments/assets/d0c3a218-2079-41f0-b814-93e1d6fb6d1a" />
 
-* **Entrada inválida no menu**: digitar uma opção diferente de 1, 2 ou 3. O laço `do-while` com validação de `cin` deve solicitar a entrada novamente.
+* **Entrada inválida no menu**: digitar uma opção diferente de 1, 2 ou 3, letras, texto ou número seguido de lixo (ex.: `2abc`). O laço `do-while` com a flag `valido` deve exibir a mensagem de erro e solicitar a entrada novamente.
 <img width="378" height="591" alt="image" src="https://github.com/user-attachments/assets/3dee2b30-075d-4e1f-a5e3-b78fdc38b1e7" />
+
+* **Número de gerações inválido**: digitar letras, texto (ex.: `aa`), número seguido de lixo (ex.: `5abc`), decimal (ex.: `3.5`), negativo ou `0`. O laço `do-while` com a flag `valido` deve exibir a mensagem de erro e solicitar a entrada novamente, sem iniciar a simulação.
+<img width="589" height="558" alt="image" src="https://github.com/user-attachments/assets/6a31ef7a-28ef-4ce4-b6f8-df4a72fe68ec" />
 
 
 ## Instruções de Compilação e Execução
@@ -60,7 +64,7 @@ O programa segue o padrão *C++*.
 
 ### Compilação (via Terminal / G++)
 ```
-g++ main.cpp -o jogo_da_vida
+g++ main.cpp matriz.cpp -o jogo_da_vida
 ```
 
 ### Execução
