@@ -17,6 +17,9 @@ int main()
 
     int opMapa = 0;
 
+    // variável que será usada para verificar se a escolha do mapa e do num. de gerações é valida
+    bool valido;
+
     // repetir a pergunta até o usuário informar uma opção válida
     do
     {
@@ -28,21 +31,23 @@ int main()
 
         cin >> opMapa;
 
+        valido = !cin.fail() && cin.peek() == '\n' && (opMapa >= 1 && opMapa <= 3);
+
         // caso o usuário informe um caractere inválido
         if (cin.fail())
         {
-            cin.clear();             // reseta o estado de erro
-            cin.ignore(10000, '\n'); // descarta a linha inteira até o ENTER
+            cin.clear(); // reseta o estado de erro
         }
+        cin.ignore(10000, '\n'); // descarta a linha inteira até o ENTER
 
-        if (opMapa < 1 || opMapa > 3)
+        if (!valido)
         {
             cout << "\nOpção inválida! Escolha 1, 2 ou 3" << endl;
             cout << "===============================\n"
                  << endl;
         }
 
-    } while (opMapa < 1 || opMapa > 3);
+    } while (!valido);
 
     // matriz de char para armazenar os nomes dos arquivos
     char listaArquivos[3][20] = {
@@ -59,10 +64,31 @@ int main()
         imprimirMundo(mundoJogo);
 
         // variável para armazenar o número de gerações a ser executada
-        int nGeracoes;
+        int nGeracoes = 0;
 
-        cout << "Digite o número de gerações que deseja simular: ";
-        cin >> nGeracoes;
+        // laço para prevenir número de gerações inválidos
+        do
+        {
+            cout << "Digite o número de gerações que deseja simular: ";
+            cin >> nGeracoes;
+
+            // válido = leu um número, sem lixo depois dele, e maior que zero
+            valido = !cin.fail() && cin.peek() == '\n' && nGeracoes > 0;
+
+            if (cin.fail())
+            {
+                cin.clear(); // reseta o estado de erro
+            }
+            cin.ignore(10000, '\n'); // descarta o resto da linha (sempre)
+
+            if (!valido)
+            {
+                cout << "\nINFORME UM VALOR VÁLIDO PARA A SIMULAÇÃO" << endl;
+                cout << "===============================\n"
+                     << endl;
+            }
+
+        } while (!valido);
 
         // chama a função de repetição
         numeroGeracoes(mundoJogo, nGeracoes);

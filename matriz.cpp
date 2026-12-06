@@ -193,7 +193,7 @@ void numeroGeracoes(Mundo &m, int nGeracoes)
         // exibe o mapa da geração após as alterações
         imprimirMundo(m);
 
-        // pausa de 500ms entre as gerações
+        // pausa de 700ms entre as gerações
         this_thread::sleep_for(chrono::milliseconds(700));
     }
 }
